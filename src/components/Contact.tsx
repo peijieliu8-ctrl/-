@@ -55,13 +55,14 @@ function Contact() {
 
               <a
                 href={contact.resumeUrl}
+                download
                 className="flex items-center justify-between gap-4 rounded-lg border border-white/10 bg-white/[0.045] p-4 text-slate-100 transition hover:border-cyan-300/30 hover:bg-white/[0.07]"
               >
                 <span className="flex min-w-0 items-center gap-3">
                   <Download size={18} className="text-cyan-200" />
                   <span className="min-w-0">
                     <span className="block text-xs text-slate-500">简历下载</span>
-                    <span className="text-sm font-medium">占位链接，后续替换为简历文件</span>
+                    <span className="text-sm font-medium">刘沛杰简历.docx</span>
                   </span>
                 </span>
                 <ExternalLink size={16} className="text-slate-500" />
