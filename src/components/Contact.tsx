@@ -54,7 +54,7 @@ function Contact() {
               </a>
 
               <a
-                href={contact.resumeUrl}
+                href="/刘沛杰简历.docx"
                 download
                 className="flex items-center justify-between gap-4 rounded-lg border border-white/10 bg-white/[0.045] p-4 text-slate-100 transition hover:border-cyan-300/30 hover:bg-white/[0.07]"
               >
