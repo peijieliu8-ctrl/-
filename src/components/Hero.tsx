@@ -1,6 +1,6 @@
-import { ArrowDown, Bot, Camera, ExternalLink } from "lucide-react";
+import { ArrowDown, Bot, ExternalLink } from "lucide-react";
 import { motion } from "framer-motion";
-import { useState, type ChangeEvent } from "react";
+import { useState } from "react";
 import { metrics, profile } from "../data/profile";
 
 const fadeUp = {
@@ -9,7 +9,7 @@ const fadeUp = {
 };
 
 function Hero() {
-  const [avatarPreview, setAvatarPreview] = useState<string | null>(() => {
+  const [savedAvatar] = useState<string | null>(() => {
     try {
       return window.localStorage.getItem("lpj-avatar-preview");
     } catch {
@@ -17,57 +17,7 @@ function Hero() {
     }
   });
   const [avatarFailed, setAvatarFailed] = useState(false);
-  const [avatarHint, setAvatarHint] = useState("支持 JPG / PNG，本地预览");
-  const avatarSrc = avatarPreview ?? profile.avatar;
-
-  const handleAvatarUpload = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.currentTarget.files?.[0];
-
-    if (!file) {
-      return;
-    }
-
-    if (!file.type.startsWith("image/")) {
-      setAvatarHint("请选择图片文件");
-      event.currentTarget.value = "";
-      return;
-    }
-
-    if (file.size > 2.5 * 1024 * 1024) {
-      setAvatarHint("建议上传 2.5MB 以内图片");
-      event.currentTarget.value = "";
-      return;
-    }
-
-    const input = event.currentTarget;
-    const reader = new FileReader();
-
-    reader.onload = () => {
-      if (typeof reader.result !== "string") {
-        setAvatarHint("头像读取失败，请重试");
-        return;
-      }
-
-      setAvatarPreview(reader.result);
-      setAvatarFailed(false);
-      setAvatarHint("头像已保存到当前浏览器");
-
-      try {
-        window.localStorage.setItem("lpj-avatar-preview", reader.result);
-      } catch {
-        setAvatarHint("头像已预览，当前浏览器未保存");
-      }
-
-      input.value = "";
-    };
-
-    reader.onerror = () => {
-      setAvatarHint("头像读取失败，请重试");
-      input.value = "";
-    };
-
-    reader.readAsDataURL(file);
-  };
+  const avatarSrc = savedAvatar ?? profile.avatar;
 
   return (
     <section id="home" className="section-shell flex min-h-screen items-center pb-16 pt-28">
@@ -134,22 +84,7 @@ function Hero() {
         >
           <div className="bento-card p-5">
             <div className="flex items-center gap-5">
-              <div className="group relative h-24 w-24 shrink-0 overflow-hidden rounded-full border border-cyan-200/20 bg-cyan-300/10 shadow-glow">
-                <input
-                  id="avatar-upload"
-                  type="file"
-                  accept="image/*"
-                  className="sr-only"
-                  aria-label="上传头像"
-                  onChange={handleAvatarUpload}
-                />
-                <label
-                  htmlFor="avatar-upload"
-                  className="absolute inset-0 z-10 flex cursor-pointer items-center justify-center bg-black/0 text-cyan-50 opacity-0 transition group-hover:bg-black/45 group-hover:opacity-100"
-                  title="上传头像"
-                >
-                  <Camera size={22} />
-                </label>
+              <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border border-cyan-200/20 bg-cyan-300/10 shadow-glow">
                 {!avatarFailed ? (
                   <img
                     src={avatarSrc}
@@ -173,14 +108,6 @@ function Hero() {
                 <p className="mt-2 text-xs leading-6 text-slate-500">
                   关注可上线、可评测、可控风险的 AI 产品系统设计
                 </p>
-                <label
-                  htmlFor="avatar-upload"
-                  className="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-cyan-100 transition hover:border-cyan-300/30 hover:bg-white/[0.09]"
-                >
-                  <Camera size={14} />
-                  上传头像
-                </label>
-                <p className="mt-2 text-xs leading-5 text-slate-500">{avatarHint}</p>
               </div>
             </div>
           </div>
